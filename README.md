@@ -30,7 +30,7 @@ npm run test:app  # recorre la app en un navegador; antes: npm run build
 
 ## Publicar
 
-GitHub Pages sirve la carpeta `docs/`: en Settings > Pages elige la rama `main` y la carpeta `/docs`. Con eso se instala en la pantalla de inicio y abre sin internet.
+GitHub Pages sirve la rama `main` desde la raíz. La app compilada está en `docs/` y el `index.html` de la raíz lleva ahí. Se instala en la pantalla de inicio y abre sin internet.
 
 Para publicar un cambio: `npm run build`, commit de todo (también `docs/`) y push. La versión del modo sin internet cambia sola.
 
