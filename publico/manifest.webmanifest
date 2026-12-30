@@ -1,0 +1,2 @@
+{ "name": "Alcanza", "short_name": "Alcanza", "description": "Cuánto te queda para la quincena.", "lang": "es-MX", "id": "./", "start_url": "./", "scope": "./", "display": "standalone", "orientation": "portrait", "background_color": "#a9dfcf", "theme_color": "#a9dfcf",
+  "icons": [{ "src": "iconos/icono-192.png", "sizes": "192x192", "type": "image/png" }, { "src": "iconos/icono-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }, { "src": "iconos/icono-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }] }

@@ -1,0 +1,6 @@
+// Dibuja los iconos con la misma escena de la app.
+import { build } from "esbuild"; import { abre } from "./navegador.mjs"; import { mkdir } from "node:fs/promises";
+const r = await build({ stdin: { contents: `import {Escena} from "./src/tres/escena.js"; window.Escena=Escena;`, resolveDir: process.cwd() }, bundle: true, write: false, format: "iife" }); await mkdir("publico/iconos", { recursive: true });
+for (const n of [180, 192, 512]) { const { b, p } = await abre({ ancho: n, alto: n, escala: 1 }); await p.setContent(`<meta name=viewport content="width=device-width"><style>body{margin:0;background:#a9dfcf}canvas{width:${n}px;height:${n}px;display:block}</style><canvas></canvas>`); await p.addScriptTag({ content: r.outputFiles[0].text });
+  await p.evaluate((n) => { const e = (window.e = new Escena(document.querySelector("canvas"), { quieto: true })); e.tema("#a9dfcf", "#a9dfcf"); e.pon("vitrolero", { nivel: .66, ritmo: null }, 0); const v = e.actos.vitrolero; v.g.children.forEach((c) => { if (c !== v.v.g) c.visible = false; }); e.medida(n, n); e.cam.position.set(0, 3.4, 9.2); e.cam.lookAt(0, 1.87, 0); e.cam.fov = 21.5; e.cam.updateProjectionMatrix(); e.mueve(); }, n);
+  await p.waitForTimeout(1500); await p.screenshot({ path: `publico/iconos/icono-${n}.png` }); await b.close(); }
