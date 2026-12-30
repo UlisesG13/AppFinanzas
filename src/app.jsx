@@ -30,5 +30,5 @@ function App() {
     {tab === "inicio" ? <Inicio abre={abre} va={va} /> : tab === "gastos" ? <Gastos abre={abre} /> : tab === "metas" ? <Metas abre={abre} foco={meta} setFoco={setMeta} /> : <Deudas abre={abre} foco={deuda} setFoco={setDeuda} />}
     <nav class="tabs" aria-label="Secciones">{TABS.map((t) => (t ? <button key={t[0]} aria-current={tab === t[0] ? "page" : undefined} onClick={() => va(t[0])}>{(() => { const I = t[2]; return <I size={23} strokeWidth={tab === t[0] ? 2.3 : 1.8} aria-hidden="true" />; })()}<span>{t[1]}</span></button> : <button key="mas" class="mas" aria-label="Anotar" onClick={() => abre("anotar")}><Plus size={30} strokeWidth={2.4} aria-hidden="true" /></button>))}</nav>{pinta}<Avisos /></>;
 }
-iniciar().finally(() => { render(<App />, document.getElementById("app")); document.documentElement.classList.add("lista"); });
+iniciar().finally(() => { const raiz = document.getElementById("app"); raiz.replaceChildren(); render(<App />, raiz); document.documentElement.classList.add("lista"); });
 if ("serviceWorker" in navigator && document.querySelector("link[rel=manifest]") && !window.claude) addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));

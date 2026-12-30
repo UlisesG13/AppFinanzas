@@ -13,7 +13,7 @@ const gasto = async (p, t, cat) => { await boton(p, "Anotar").click(); await tec
 
 describe("app", { concurrency: 3, timeout: 70000 }, () => {
 test("alta, gasto, cierre y vuelta: nada se pierde", async () => {
-  const { b, ctx, p } = await abreHoy(); await alta(p, { renta: ["1500", "20"] }); assert.equal(await libre(p), "$3,800.50"); // 5000 + 300.50 − 1500
+  const { b, ctx, p } = await abreHoy(); assert.equal(await p.locator(".cargando").count(), 0); await alta(p, { renta: ["1500", "20"] }); assert.equal(await libre(p), "$3,800.50"); // 5000 + 300.50 − 1500
   await gasto(p, "85.75", "Súper"); assert.equal(await libre(p), "$3,714.75"); await p.waitForTimeout(400); await p.reload(); assert.equal(await libre(p), "$3,714.75");
   await p.evaluate(() => localStorage.clear()); await p.reload(); assert.equal(await libre(p), "$3,714.75", "con IndexedDB basta");
   await p.waitForTimeout(300); await p.evaluate(() => new Promise((r) => { const q = indexedDB.open("alcanza"); q.onsuccess = () => { const t = q.result.transaction("kv", "readwrite"); t.objectStore("kv").clear(); t.oncomplete = () => { q.result.close(); r(); }; }; })); await gasto(p, "14.75", "Súper"); await p.waitForTimeout(400);
